@@ -1,0 +1,83 @@
+{
+  "_readme": "Replace every CHANGE-ME value. Delete this _readme key if you like. See NETWORK-REQUIREMENTS.md.",
+  "cloud_aggregate": "CHANGE-ME e.g. a.b.c.d/14",
+  "vpcs": [
+    {
+      "name": "prod",
+      "region": "in-west-1",
+      "cidr": "CHANGE-ME",
+      "tier_blocks": {
+        "public": "CHANGE-ME",
+        "app": "CHANGE-ME",
+        "data": "CHANGE-ME"
+      },
+      "subnets": [
+        {
+          "name": "prod-public-a",
+          "tier": "public",
+          "zone": "a",
+          "cidr": "CHANGE-ME"
+        },
+        {
+          "name": "prod-app-a",
+          "tier": "app",
+          "zone": "a",
+          "cidr": "CHANGE-ME"
+        }
+      ]
+    },
+    {
+      "name": "dr",
+      "region": "in-south-1",
+      "cidr": "CHANGE-ME",
+      "tier_blocks": {},
+      "subnets": []
+    },
+    {
+      "name": "staging",
+      "region": "in-west-1",
+      "cidr": "CHANGE-ME",
+      "tier_blocks": {},
+      "subnets": []
+    },
+    {
+      "name": "shared",
+      "region": "in-west-1",
+      "cidr": "CHANGE-ME",
+      "tier_blocks": {},
+      "subnets": []
+    }
+  ],
+  "route_tables": [
+    {
+      "name": "rt-prod-public",
+      "vpc": "prod",
+      "subnets": [
+        "prod-public-a"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw"
+        }
+      ]
+    },
+    {
+      "name": "rt-prod-app-a",
+      "vpc": "prod",
+      "subnets": [
+        "prod-app-a"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "CHANGE-ME",
+          "target": "tgw"
+        }
+      ]
+    }
+  ]
+}

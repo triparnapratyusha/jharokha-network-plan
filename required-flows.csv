@@ -1,0 +1,28 @@
+flow_id,from_subnets,to,expect,why
+F01,prod-public-*,internet,igw,Load balancers face the internet.
+F02,prod-app-*,internet,nat-same-zone,"App servers call SMS and email APIs through the NAT gateway in their own zone, so one zone failing does not cut off the others."
+F03,prod-data-*,internet,no-route,Databases never reach the internet.
+F04,prod-app-*,EX01,tgw,App servers send reports to the Indore office.
+F05,prod-app-*,EX04,tgw,Venue box-office terminals talk to the prod API over the site-to-site VPN.
+F06,prod-app-*,EX05,pcx-payments,"Payments go over the private link to the partner, never over the VPN or the internet."
+F07,staging-app-*,EX05,no-private-path,Staging must never reach the real payments partner.
+F08,prod-data-*,tier:dr/data,peer-prod-dr,Database replication to the DR region.
+F09,dr-data-*,tier:prod/data,peer-prod-dr,"Replication in the other direction, for fail-back."
+F10,prod-app-*,tier:dr/data,no-private-path,Only the data tier uses the peering.
+F11,prod-data-*,tier:dr/app,no-private-path,The peering is for replication only: prod databases must not get a path to DR app servers.
+F12,staging-app-*,vpc:prod,no-private-path,Staging is kept away from production.
+F13,staging-app-*,vpc:dr,no-private-path,Staging is kept away from DR.
+F14,shared-tools-*,vpc:prod,tgw,Monitoring and deployment tools reach prod.
+F15,shared-tools-*,vpc:dr,tgw,Monitoring and deployment tools reach DR.
+F16,shared-tools-*,vpc:staging,tgw,Monitoring and deployment tools reach staging.
+F17,prod-app-*,tier:shared/tools,tgw,Prod sends metrics and logs to the tools subnets.
+F18,staging-app-*,tier:shared/tools,tgw,Staging sends metrics and logs to the tools subnets.
+F19,dr-public-*,internet,igw,DR load balancers face the internet.
+F20,dr-app-*,internet,nat-same-zone,"Same reason as F02, in the DR region."
+F21,dr-app-*,EX01,tgw,DR app servers send reports to the Indore office.
+F22,staging-app-*,internet,nat-any,Staging may share one NAT gateway to save money.
+F23,staging-data-*,internet,no-route,Test databases never reach the internet either.
+F24,prod-data-*,EX02,tgw,Database admins connect from the staff VPN pool.
+F25,shared-vpn-*,EX03,tgw,VPN endpoints and DNS resolvers serve the Pune sales office.
+F26,shared-tools-*,internet,nat-any,CI runners download packages through a NAT gateway.
+F27,shared-public-*,internet,igw,The shared NAT gateway needs a path to the internet.

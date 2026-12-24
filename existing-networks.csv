@@ -1,0 +1,17 @@
+id,name,owner,address_block,status,notes
+EX16,Cloud test account network (2025),Platform team,172.31.0.0/16,active,"Default network the provider created in the 2025 test account. The ticket app runs here today. It closes after the move, not before June 2027."
+EX11,Hyderabad merchandise warehouse,Warehouse team,10.50.0.0 - 10.50.5.255,active,Range copied from the warehouse ISP's handover form.
+EX06,Payments partner expansion,Payments partner,10.104.0.0/13,reserved,The partner told us in October that they will start using this block in 2027.
+EX01,Indore head office LAN,Jharokha IT,10.0.0.0 255.255.0.0,active,Main office. The server room is inside this network too.
+EX10,Indore office guest Wi-Fi,Jharokha IT,10.0.128.0/17,active,
+EX07,Old QA test lab,Jharokha IT,10.64.17.9/12,retired,"Lab switched off in July 2026, but the office firewall keeps routing it until 31 March 2027. Treat it as in use. Address copied from an old router config."
+EX08,CI runner container bridge,Developer tools,172.17.0.0/16,active,Default container bridge on every CI runner. A cloud range here would break builds.
+EX09,Ticket printer vendor support link,Printer vendor,192.168.0.0/16,active,The vendor uses the whole 192.168 range on its side of the link.
+EX02,Staff remote-access VPN pool,Jharokha IT,10.8.0.0/22,active,Laptops get an address from this pool when staff connect from home.
+EX13,Kolkata partner venues SD-WAN,Venue Operations,10.12.0.0/14,active,
+EX12,Indore office LAN (old spreadsheet copy),Jharokha IT,10.0.0.0/255.255.0.0,active,Copied from the 2023 network sheet.
+EX14,Mumbai pop-up office,Jharokha IT,10.36.0.0/16,planned,Opens in February 2027.
+EX03,Pune sales office,Jharokha IT,10.32.0.0/20,active,
+EX04,Venue box-office network,Venue Operations,172.16.0.0 - 172.16.15.255,active,"Box-office terminals at 23 partner venues, reached over a site-to-site VPN."
+EX15,Box-office kiosk management,Venue Operations,10.20.0.0 0.0.3.255,active,Written as an access-list wildcard mask on the old firewall.
+EX05,Payments partner private network,Payments partner,10.100.0.0/14,active,Owned by the partner and reached over a private link. Do not use any part of it.

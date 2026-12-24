@@ -1,0 +1,523 @@
+{
+  "cloud_aggregate": "10.40.0.0/14",
+  "vpcs": [
+    {
+      "name": "prod",
+      "region": "in-west-1",
+      "cidr": "10.40.0.0/16",
+      "tier_blocks": {
+        "public": "10.40.0.0/24",
+        "app": "10.40.16.0/20",
+        "data": "10.40.32.0/25"
+      },
+      "subnets": [
+        {
+          "name": "prod-public-a",
+          "tier": "public",
+          "zone": "a",
+          "cidr": "10.40.0.0/26"
+        },
+        {
+          "name": "prod-public-b",
+          "tier": "public",
+          "zone": "b",
+          "cidr": "10.40.0.64/26"
+        },
+        {
+          "name": "prod-public-c",
+          "tier": "public",
+          "zone": "c",
+          "cidr": "10.40.0.128/26"
+        },
+        {
+          "name": "prod-app-a",
+          "tier": "app",
+          "zone": "a",
+          "cidr": "10.40.16.0/22"
+        },
+        {
+          "name": "prod-app-b",
+          "tier": "app",
+          "zone": "b",
+          "cidr": "10.40.20.0/22"
+        },
+        {
+          "name": "prod-app-c",
+          "tier": "app",
+          "zone": "c",
+          "cidr": "10.40.24.0/22"
+        },
+        {
+          "name": "prod-data-a",
+          "tier": "data",
+          "zone": "a",
+          "cidr": "10.40.32.0/27"
+        },
+        {
+          "name": "prod-data-b",
+          "tier": "data",
+          "zone": "b",
+          "cidr": "10.40.32.32/27"
+        },
+        {
+          "name": "prod-data-c",
+          "tier": "data",
+          "zone": "c",
+          "cidr": "10.40.32.64/27"
+        }
+      ]
+    },
+    {
+      "name": "dr",
+      "region": "in-south-1",
+      "cidr": "10.41.0.0/16",
+      "tier_blocks": {
+        "public": "10.41.0.0/26",
+        "app": "10.41.4.0/22",
+        "data": "10.41.8.0/26"
+      },
+      "subnets": [
+        {
+          "name": "dr-public-a",
+          "tier": "public",
+          "zone": "a",
+          "cidr": "10.41.0.0/27"
+        },
+        {
+          "name": "dr-public-b",
+          "tier": "public",
+          "zone": "b",
+          "cidr": "10.41.0.32/27"
+        },
+        {
+          "name": "dr-app-a",
+          "tier": "app",
+          "zone": "a",
+          "cidr": "10.41.4.0/23"
+        },
+        {
+          "name": "dr-app-b",
+          "tier": "app",
+          "zone": "b",
+          "cidr": "10.41.6.0/23"
+        },
+        {
+          "name": "dr-data-a",
+          "tier": "data",
+          "zone": "a",
+          "cidr": "10.41.8.0/27"
+        },
+        {
+          "name": "dr-data-b",
+          "tier": "data",
+          "zone": "b",
+          "cidr": "10.41.8.32/27"
+        }
+      ]
+    },
+    {
+      "name": "staging",
+      "region": "in-west-1",
+      "cidr": "10.42.0.0/17",
+      "tier_blocks": {
+        "public": "10.42.0.0/27",
+        "app": "10.42.4.0/24",
+        "data": "10.42.8.0/27"
+      },
+      "subnets": [
+        {
+          "name": "staging-public-a",
+          "tier": "public",
+          "zone": "a",
+          "cidr": "10.42.0.0/28"
+        },
+        {
+          "name": "staging-public-b",
+          "tier": "public",
+          "zone": "b",
+          "cidr": "10.42.0.16/28"
+        },
+        {
+          "name": "staging-app-a",
+          "tier": "app",
+          "zone": "a",
+          "cidr": "10.42.4.0/25"
+        },
+        {
+          "name": "staging-app-b",
+          "tier": "app",
+          "zone": "b",
+          "cidr": "10.42.4.128/25"
+        },
+        {
+          "name": "staging-data-a",
+          "tier": "data",
+          "zone": "a",
+          "cidr": "10.42.8.0/28"
+        },
+        {
+          "name": "staging-data-b",
+          "tier": "data",
+          "zone": "b",
+          "cidr": "10.42.8.16/28"
+        }
+      ]
+    },
+    {
+      "name": "shared",
+      "region": "in-west-1",
+      "cidr": "10.42.128.0/20",
+      "tier_blocks": {
+        "public": "10.42.128.0/27",
+        "vpn": "10.42.132.0/26",
+        "tools": "10.42.136.0/23"
+      },
+      "subnets": [
+        {
+          "name": "shared-public-a",
+          "tier": "public",
+          "zone": "a",
+          "cidr": "10.42.128.0/28"
+        },
+        {
+          "name": "shared-public-b",
+          "tier": "public",
+          "zone": "b",
+          "cidr": "10.42.128.16/28"
+        },
+        {
+          "name": "shared-vpn-a",
+          "tier": "vpn",
+          "zone": "a",
+          "cidr": "10.42.132.0/27"
+        },
+        {
+          "name": "shared-vpn-b",
+          "tier": "vpn",
+          "zone": "b",
+          "cidr": "10.42.132.32/27"
+        },
+        {
+          "name": "shared-tools-a",
+          "tier": "tools",
+          "zone": "a",
+          "cidr": "10.42.136.0/24"
+        },
+        {
+          "name": "shared-tools-b",
+          "tier": "tools",
+          "zone": "b",
+          "cidr": "10.42.137.0/24"
+        }
+      ]
+    }
+  ],
+  "route_tables": [
+    {
+      "name": "rt-prod-public",
+      "vpc": "prod",
+      "subnets": [
+        "prod-public-a",
+        "prod-public-b",
+        "prod-public-c"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw"
+        }
+      ]
+    },
+    {
+      "name": "rt-prod-app-a",
+      "vpc": "prod",
+      "subnets": [
+        "prod-app-a"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "tgw"
+        },
+        {
+          "destination": "172.16.0.0/20",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.8.0.0/22",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.100.0.0/14",
+          "target": "pcx-payments"
+        },
+        {
+          "destination": "10.42.136.0/23",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-prod-app-b",
+      "vpc": "prod",
+      "subnets": [
+        "prod-app-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-b"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "tgw"
+        },
+        {
+          "destination": "172.16.0.0/20",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.8.0.0/22",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.100.0.0/14",
+          "target": "pcx-payments"
+        },
+        {
+          "destination": "10.42.136.0/23",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-prod-app-c",
+      "vpc": "prod",
+      "subnets": [
+        "prod-app-c"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-c"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "tgw"
+        },
+        {
+          "destination": "172.16.0.0/20",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.8.0.0/22",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.100.0.0/14",
+          "target": "pcx-payments"
+        },
+        {
+          "destination": "10.42.136.0/23",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-prod-data",
+      "vpc": "prod",
+      "subnets": [
+        "prod-data-a",
+        "prod-data-b",
+        "prod-data-c"
+      ],
+      "routes": [
+        {
+          "destination": "10.8.0.0/22",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.41.8.0/26",
+          "target": "peer-prod-dr"
+        }
+      ]
+    },
+    {
+      "name": "rt-dr-public",
+      "vpc": "dr",
+      "subnets": [
+        "dr-public-a",
+        "dr-public-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw"
+        }
+      ]
+    },
+    {
+      "name": "rt-dr-app-a",
+      "vpc": "dr",
+      "subnets": [
+        "dr-app-a"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-dr-app-b",
+      "vpc": "dr",
+      "subnets": [
+        "dr-app-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-b"
+        },
+        {
+          "destination": "10.0.0.0/16",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-dr-data",
+      "vpc": "dr",
+      "subnets": [
+        "dr-data-a",
+        "dr-data-b"
+      ],
+      "routes": [
+        {
+          "destination": "10.40.32.0/25",
+          "target": "peer-prod-dr"
+        }
+      ]
+    },
+    {
+      "name": "rt-staging-public",
+      "vpc": "staging",
+      "subnets": [
+        "staging-public-a",
+        "staging-public-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw"
+        }
+      ]
+    },
+    {
+      "name": "rt-staging-app-a",
+      "vpc": "staging",
+      "subnets": [
+        "staging-app-a"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "10.42.136.0/23",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-staging-app-b",
+      "vpc": "staging",
+      "subnets": [
+        "staging-app-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "10.42.136.0/23",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-staging-data",
+      "vpc": "staging",
+      "subnets": [
+        "staging-data-a",
+        "staging-data-b"
+      ],
+      "routes": []
+    },
+    {
+      "name": "rt-shared-public",
+      "vpc": "shared",
+      "subnets": [
+        "shared-public-a",
+        "shared-public-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "igw"
+        }
+      ]
+    },
+    {
+      "name": "rt-shared-vpn",
+      "vpc": "shared",
+      "subnets": [
+        "shared-vpn-a",
+        "shared-vpn-b"
+      ],
+      "routes": [
+        {
+          "destination": "10.32.0.0/20",
+          "target": "tgw"
+        }
+      ]
+    },
+    {
+      "name": "rt-shared-tools",
+      "vpc": "shared",
+      "subnets": [
+        "shared-tools-a",
+        "shared-tools-b"
+      ],
+      "routes": [
+        {
+          "destination": "0.0.0.0/0",
+          "target": "nat-a"
+        },
+        {
+          "destination": "10.40.0.0/16",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.41.0.0/16",
+          "target": "tgw"
+        },
+        {
+          "destination": "10.42.0.0/17",
+          "target": "tgw"
+        }
+      ]
+    }
+  ]
+}

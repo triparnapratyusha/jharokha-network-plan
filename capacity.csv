@@ -1,0 +1,13 @@
+env,tier,zones,peak_hosts_per_zone,what_runs_here
+prod,public,a b c,40,Load balancer nodes and NAT gateways
+prod,app,a b c,410,App containers at on-sale peak (each container task gets its own IP address)
+prod,data,a b c,18,"Database, cache and search nodes"
+dr,public,a b,20,Load balancer nodes and NAT gateways
+dr,app,a b,194,"Standby app containers, scaled to half of prod"
+dr,data,a b,18,"Database replicas, cache and search nodes"
+staging,public,a b,8,Load balancer nodes and one NAT gateway
+staging,app,a b,60,Test app containers
+staging,data,a b,6,Test database and cache
+shared,public,a b,4,One NAT gateway for the shared VPC
+shared,vpn,a b,9,VPN endpoints and DNS resolvers
+shared,tools,a b,120,"CI runners, monitoring and log collectors"
